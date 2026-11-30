@@ -1380,3 +1380,9 @@ test('第八輪（立霧複驗 #8）：老師頁「重新開放點名」不經�
   assert.match(teacher, /byId\('custom-duration'\)\.value\.trim\(\) === ''/);
   assert.match(teacher, /custom < 1 \|\| custom > 180/);
 });
+test('輸入錯誤次數過多的畫面要寫出要等 10 分鐘（中英文）', () => {
+  const { gas } = fresh();
+  const html = gas.as(mail('S0000001')).page({});
+  assert.match(html, /rateLimited:\s*\{[^}]*10 分鐘/, '中文要寫 10 分鐘');
+  assert.match(html, /rateLimited:\s*\{[^}]*10 minutes/, '英文要寫 10 minutes');
+});
